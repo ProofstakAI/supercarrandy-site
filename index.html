@@ -14,24 +14,22 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:
 .pill{border:1px solid #7ee8fa77;border-radius:40px;padding:12px 28px;font-size:.78rem;background:#0a1626aa;backdrop-filter:blur(10px);box-shadow:0 0 24px #7ee8fa22}
 .pill a{color:var(--ink);text-decoration:none;margin:0 10px}.pill a:hover{color:var(--cy)}
 main{position:relative;z-index:2}
-.stage{min-height:112vh;position:relative;perspective:1600px;overflow:hidden;padding-top:90px}
-.world{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s ease-out}
-.plate{position:absolute;left:50%;width:min(46vw,520px);aspect-ratio:2/1;margin-left:calc(min(46vw,520px)/-2);transform:rotateX(62deg) rotateZ(-8deg);border:1px solid #fff8;border-radius:6px;
-background:linear-gradient(115deg,#7ee8fa33,#8b6cff44 40%,#ffb86b33 70%,#7ee8fa33),repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 18px),repeating-linear-gradient(0deg,#ffffff10 0 1px,transparent 1px 22px);
-box-shadow:0 0 40px #7ee8fa44,inset 0 0 30px #ffffff22;animation:fl 7s ease-in-out infinite}
-@keyframes fl{50%{translate:0 -12px}}
-.gcard{position:absolute;border:1px solid #9fd8ff66;border-radius:22px;background:linear-gradient(145deg,#ffffff1c,#7a8cff10);backdrop-filter:blur(8px);box-shadow:0 20px 60px #0009,inset 0 0 24px #ffffff12;cursor:pointer;overflow:hidden;transition:.5s;padding:14px}
-.gcard:hover{border-color:var(--cy);box-shadow:0 0 50px #7ee8fa66,0 20px 60px #000a;z-index:9!important;transform:scale(1.06) rotateY(0)!important}
-.gcard h4{font-family:'JetBrains Mono';font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#fff}
-.gcard small{font-family:'JetBrains Mono';font-size:.6rem;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-.gcard img{width:100%;height:calc(100% - 46px);object-fit:cover;border-radius:12px;margin-top:8px;display:block}
-.feat{left:50%;top:34%;width:min(78vw,640px);height:min(48vw,400px);margin-left:calc(min(78vw,640px)/-2);transform:rotateX(6deg) rotateZ(2deg);z-index:5}
-.feat h4{font-size:1.5rem}.feat small{font-size:.75rem;color:var(--cy)}
-.s1{left:3%;top:24%;width:min(30vw,300px);height:min(22vw,230px);transform:rotateY(22deg) rotateZ(-6deg);opacity:.85}
-.s2{right:3%;top:25%;width:min(30vw,300px);height:min(22vw,230px);transform:rotateY(-22deg) rotateZ(5deg);opacity:.85}
-.s3{left:2%;top:62%;width:min(32vw,320px);height:min(22vw,230px);transform:rotateY(20deg) rotateZ(5deg);opacity:.8}
-.s4{right:2%;top:64%;width:min(32vw,320px);height:min(22vw,230px);transform:rotateY(-20deg) rotateZ(-4deg);opacity:.8}
-.hero-txt{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:4%;width:min(90vw,640px)}
+
+.stage{min-height:118vh;position:relative;perspective:1400px;overflow:hidden;padding-top:90px;touch-action:pan-y}
+.axis{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateY(-52%) rotateX(-8deg)}
+.beam{position:absolute;left:50%;top:0;bottom:0;width:120px;margin-left:-60px;background:linear-gradient(90deg,transparent,#7ee8fa22,#c9a8ff33,#7ee8fa22,transparent);filter:blur(14px);z-index:0}
+.rim{position:absolute;left:-150px;top:0;width:300px;height:300px;border-radius:50%;transform-style:preserve-3d}
+.rim i{position:absolute;inset:0;border-radius:50%;display:block;
+background:repeating-conic-gradient(from 0deg,#ffffffcc 0 3deg,#7ee8fa66 3deg 6deg,#8b6cff88 6deg 10deg,#ffb86baa 10deg 12deg,#1a1030cc 12deg 30deg);
+-webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%,transparent 70%,#000 71%,#000 74%,transparent 75%);mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%,transparent 70%,#000 71%,#000 74%,transparent 75%);
+filter:drop-shadow(0 0 14px #7ee8fa88);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.gcard.orb{position:absolute;width:min(46vw,340px);height:min(32vw,240px);left:calc(min(46vw,340px)/-2);top:calc(min(32vw,240px)/-2);transition:filter .3s,border-color .3s,box-shadow .3s}
+.gcard.orb:hover{transform:none!important}
+.hero-txt{position:absolute;z-index:6;left:5vw;bottom:4%;width:min(90vw,520px);transform:none}
+#dust{position:absolute;inset:0;z-index:3;pointer-events:none}
+@media(max-width:800px){.hero-txt{left:6vw}.rim{left:-110px;width:220px;height:220px}}
 .hero-txt h1{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:300;margin-bottom:14px;text-align:center}
 .hero-txt p.q{color:var(--cy);font-size:.8rem;margin-bottom:10px}
 .hero-txt a.l{display:block;color:#cfd6ea;text-decoration:none;font-size:.85rem;line-height:1.9}.hero-txt a.l:hover{color:var(--cy)}
@@ -57,12 +55,12 @@ footer{text-align:center;padding:40px;color:var(--mute);font-size:.7rem;position
 .sp h1{font-weight:300;font-size:clamp(2rem,4vw,3.2rem);margin:6px 0 10px}
 .tag{color:var(--cy);font-size:.72rem}.price{font-size:1.4rem;color:var(--gold);margin:14px 0 22px}
 table{width:100%;border-collapse:collapse;margin-bottom:24px}td{padding:12px 0;border-bottom:1px solid #ffffff1a;font-size:.9rem}td:first-child{color:var(--mute);font-family:'JetBrains Mono';font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
-@media(max-width:800px){.sp{grid-template-columns:1fr}.pill a:nth-child(n+3){display:none}.s1,.s2,.s3,.s4{display:none}.feat{top:30%}.plate{width:80vw;margin-left:-40vw}}
+@media(max-width:800px){.sp{grid-template-columns:1fr}.pill a:nth-child(n+3){display:none}}
 </style></head><body>
 <canvas id="stars"></canvas>
 <nav><a class="logo" href="#top"><i>//</i>Supercar Randy</a><div class="pill mono"><a href="#inventory">Inventory</a>|<a href="#jets">Jets</a>|<a href="#contact">Contact</a></div></nav>
 <main id="top">
-<div class="stage" id="stage"><div class="world" id="world"></div>
+<div class="stage" id="stage"><div class="beam"></div><div class="axis" id="axis"><div class="ring" id="ring"></div></div><canvas id="dust"></canvas>
 <div class="hero-txt"><h1>Hypercars. Exotics. Private Jets.</h1><p class="q mono">What are you looking for?</p>
 <a class="l mono" href="#inventory">-&gt; Hypercars</a><a class="l mono" href="#inventory">-&gt; Exotics</a><a class="l mono" href="#jets">-&gt; Private Jets</a><a class="l mono" href="#contact">-&gt; Sell Your Car</a><a class="l mono" href="#contact">-&gt; Private Inquiry</a>
 <input class="ask" placeholder="ASK ME ANYTHING..." onkeydown="if(event.key=='Enter')location.hash='contact'"></div></div>
@@ -86,12 +84,28 @@ const CARS=[
 {id:'gt3',n:'Porsche 911 GT3',c:'Mint green',t:'Collector',y:'991 GT3',im:['gt3-front','gt3-side','gt3-rear','gt3-street']}];
 const f=i=>i+'.jpg';
 const card=(c,cls,sty)=>`<div class="gcard ${cls||''}" style="${sty||''}" onclick="location.hash='car/${c.id}'"><h4>${c.n}</h4><small>${c.t}</small><img src="${f(c.im[0])}" alt="${c.n}"></div>`;
-const W=document.getElementById('world');
-W.innerHTML=[[18,'top:6%'],[30,'top:17%'],[44,'top:29%'],[62,'top:60%'],[76,'top:72%'],[88,'top:82%']].map(([a,t],i)=>`<div class="plate" style="${t};animation-delay:${i*-1.1}s;z-index:${i<3?1:4}"></div>`).join('')
-+card(CARS[0],'feat').replace('<small>','<small>Featured · ')
-+card(CARS[2],'s1')+card(CARS[4],'s2')+card(CARS[3],'s3')+card(CARS[5],'s4');
 document.getElementById('grid').innerHTML=CARS.map(c=>card(c)).join('');
-addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;W.style.transform=`rotateY(${x*6}deg) rotateX(${-y*4}deg)`});
+const AX=document.getElementById('axis'),RG=document.getElementById('ring');
+let rims='';for(let i=0;i<9;i++){const y=(i-4)*58;rims+=`<div class="rim" style="top:${y-150}px;transform:rotateX(74deg) scale(${1-Math.abs(i-4)*.07})"><i style="animation-duration:${10+i*2}s;animation-direction:${i%2?'reverse':'normal'}"></i></div>`}
+AX.insertAdjacentHTML('afterbegin',rims);
+const ORB=[CARS[0],CARS[2],CARS[4],CARS[1],CARS[3],CARS[5],CARS[6]];
+RG.innerHTML=ORB.map((c,i)=>card(c,'orb').replace('class="gcard orb"',`class="gcard orb" data-i="${i}"`)).join('');
+let ang=0,vel=.12,drag=false,lx=0;
+const st=document.getElementById('stage');
+st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){vel=(e.clientX-lx)*.25;lx=e.clientX}});
+st.addEventListener('wheel',e=>{vel+=e.deltaY*.01},{passive:true});
+function R(){return Math.min(innerWidth*.34,420)}
+(function loop(){ang+=vel;vel+= (.12-vel)*.04;const n=ORB.length,r=R();
+RG.querySelectorAll('.orb').forEach((el,i)=>{const a=ang+i*360/n,rad=a*Math.PI/180,z=Math.cos(rad),dep=(z+1)/2;
+el.style.transform=`translateX(${Math.sin(rad)*r}px) translateY(${Math.sin(rad*2+i)*14}px) translateZ(${z*r*.9}px) rotateY(${a*.35}deg)`;
+el.style.opacity=.35+.65*dep;el.style.filter=`blur(${(1-dep)*2.2}px)`;el.style.zIndex=Math.round(dep*100);el.style.pointerEvents=dep>.55?'auto':'none'});
+requestAnimationFrame(loop)})();
+const dc=document.getElementById('dust'),dx=dc.getContext('2d');let D=[];
+function rd(){dc.width=st.clientWidth;dc.height=st.clientHeight;D=Array.from({length:110},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,s:Math.random()*5+1.5,v:Math.random()*.4+.1,c:['#ff7ad9','#7ee8fa','#ffb86b','#a58bff','#6dffb1'][Math.floor(Math.random()*5)]}))}
+rd();addEventListener('resize',rd);
+(function dl(){dx.clearRect(0,0,dc.width,dc.height);D.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/40)*.3;if(p.y<-5)p.y=dc.height+5;dx.globalAlpha=.7;dx.fillStyle=p.c;dx.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(dl)})();
 function route(){const m=location.hash.match(/^#car\/(.+)/),s=document.getElementById('sale');
 if(!m){s.classList.remove('on');document.body.style.overflow='';return}
 const c=CARS.find(x=>x.id==m[1]);if(!c)return;document.body.style.overflow='hidden';s.scrollTop=0;
