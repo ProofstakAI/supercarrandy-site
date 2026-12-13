@@ -15,22 +15,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:
 .pill a{color:var(--ink);text-decoration:none;margin:0 10px}.pill a:hover{color:var(--cy)}
 main{position:relative;z-index:2}
 
-.stage{min-height:118vh;position:relative;perspective:1400px;overflow:hidden;padding-top:90px;touch-action:pan-y}
-.axis{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateY(-52%) rotateX(-8deg)}
-.beam{position:absolute;left:50%;top:0;bottom:0;width:120px;margin-left:-60px;background:linear-gradient(90deg,transparent,#7ee8fa22,#c9a8ff33,#7ee8fa22,transparent);filter:blur(14px);z-index:0}
-.rim{position:absolute;left:-150px;top:0;width:300px;height:300px;border-radius:50%;transform-style:preserve-3d}
-.rim i{position:absolute;inset:0;border-radius:50%;display:block;
-background:repeating-conic-gradient(from 0deg,#ffffffcc 0 3deg,#7ee8fa66 3deg 6deg,#8b6cff88 6deg 10deg,#ffb86baa 10deg 12deg,#1a1030cc 12deg 30deg);
--webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%,transparent 70%,#000 71%,#000 74%,transparent 75%);mask:radial-gradient(circle,transparent 38%,#000 40%,#000 62%,transparent 64%,transparent 70%,#000 71%,#000 74%,transparent 75%);
-filter:drop-shadow(0 0 14px #7ee8fa88);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ring{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.gcard.orb{position:absolute;width:min(46vw,340px);height:min(32vw,240px);left:calc(min(46vw,340px)/-2);top:calc(min(32vw,240px)/-2);transition:filter .3s,border-color .3s,box-shadow .3s}
-.gcard.orb:hover{transform:none!important}
-.hero-txt{position:absolute;z-index:6;left:5vw;bottom:4%;width:min(90vw,520px);transform:none}
-#dust{position:absolute;inset:0;z-index:3;pointer-events:none}
-@media(max-width:800px){.hero-txt{left:6vw}.rim{left:-110px;width:220px;height:220px}}
-.hero-txt h1{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:300;margin-bottom:14px;text-align:center}
+.pin{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;perspective:1300px;overflow:hidden}
+.beam{position:absolute;left:50%;top:0;bottom:0;width:140px;margin-left:-70px;background:linear-gradient(90deg,transparent,#7ee8fa1c,#c9a8ff2c,#7ee8fa1c,transparent);filter:blur(16px)}
+.line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#bfeee666 25%,#bfeee666 75%,transparent)}
+.axis{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-6deg)}
+.gc{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);border-radius:26px;overflow:hidden;cursor:pointer;backface-visibility:hidden;
+background:linear-gradient(150deg,#3fd9b533,#2a4a9a26 60%,#8b6cff22);border:1px solid #8ffbe066;backdrop-filter:blur(3px);box-shadow:0 0 50px #3fd9b522,inset 0 0 40px #ffffff14}
+.gc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4;mix-blend-mode:screen;filter:saturate(1.2) contrast(1.05)}
+.gc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#02121099,transparent 40%,#02061099);pointer-events:none}
+.gc .tx{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 14px}
+.gc small{display:block;font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#bfeee6;margin-bottom:8px}
+.gc h4{font-family:'Space Grotesk';font-size:clamp(1.4rem,3.2vw,2.5rem);line-height:1.05;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:#fff;text-shadow:0 2px 20px #000}
+.gc em{display:block;margin-top:12px;font-style:normal;font-family:'JetBrains Mono';font-size:.6rem;letter-spacing:.25em;color:var(--cy);opacity:0;transition:.3s}
+.gc.fr em{opacity:1}
+.hero-txt{position:absolute;z-index:6;left:5vw;bottom:5vh;width:min(90vw,420px);transform:none;pointer-events:auto}
+.hero-txt h1{display:none}
+.hint{position:absolute;z-index:6;right:5vw;bottom:5vh;color:var(--mute);font-size:.65rem;writing-mode:vertical-rl}
+@media(max-width:800px){.hint{display:none}}
 .hero-txt p.q{color:var(--cy);font-size:.8rem;margin-bottom:10px}
 .hero-txt a.l{display:block;color:#cfd6ea;text-decoration:none;font-size:.85rem;line-height:1.9}.hero-txt a.l:hover{color:var(--cy)}
 .ask{margin-top:18px;width:100%;border:1px solid #7ee8fa88;border-radius:40px;background:#0a1626aa;color:var(--ink);padding:16px 26px;font-family:'JetBrains Mono';letter-spacing:.1em;font-size:.8rem}
@@ -60,10 +62,10 @@ table{width:100%;border-collapse:collapse;margin-bottom:24px}td{padding:12px 0;b
 <canvas id="stars"></canvas>
 <nav><a class="logo" href="#top"><i>//</i>Supercar Randy</a><div class="pill mono"><a href="#inventory">Inventory</a>|<a href="#jets">Jets</a>|<a href="#contact">Contact</a></div></nav>
 <main id="top">
-<div class="stage" id="stage"><div class="beam"></div><div class="axis" id="axis"><div class="ring" id="ring"></div></div><canvas id="dust"></canvas>
+<div class="pin" id="pin"><div class="stage" id="stage"><div class="beam"></div><div class="line"></div><div class="axis" id="axis"></div><div class="hint mono">Scroll</div>
 <div class="hero-txt"><h1>Hypercars. Exotics. Private Jets.</h1><p class="q mono">What are you looking for?</p>
 <a class="l mono" href="#inventory">-&gt; Hypercars</a><a class="l mono" href="#inventory">-&gt; Exotics</a><a class="l mono" href="#jets">-&gt; Private Jets</a><a class="l mono" href="#contact">-&gt; Sell Your Car</a><a class="l mono" href="#contact">-&gt; Private Inquiry</a>
-<input class="ask" placeholder="ASK ME ANYTHING..." onkeydown="if(event.key=='Enter')location.hash='contact'"></div></div>
+<input class="ask" placeholder="ASK ME ANYTHING..." onkeydown="if(event.key=='Enter')location.hash='contact'"></div></div></div>
 <section class="inv" id="inventory"><div class="sh"><small class="mono">Current Inventory</small><h2>Select a vehicle</h2></div><div class="grid" id="grid"></div></section>
 <section class="inv" id="jets"><div class="sh"><small class="mono">Private Aviation</small><h2>Aircraft Brokerage</h2></div>
 <div class="grid" style="max-width:900px"><div class="gcard jetcard" onclick="location.hash='contact'"><svg viewBox="0 0 64 64"><path d="M32 4c3 0 4 6 4 12v10l22 14v5l-22-6v12l6 5v4l-10-3-10 3v-4l6-5V39L6 45v-5l22-14V16c0-6 1-12 4-12z"/></svg><h4>Light &amp; Midsize</h4><small>Regional ownership</small></div>
@@ -85,27 +87,20 @@ const CARS=[
 const f=i=>i+'.jpg';
 const card=(c,cls,sty)=>`<div class="gcard ${cls||''}" style="${sty||''}" onclick="location.hash='car/${c.id}'"><h4>${c.n}</h4><small>${c.t}</small><img src="${f(c.im[0])}" alt="${c.n}"></div>`;
 document.getElementById('grid').innerHTML=CARS.map(c=>card(c)).join('');
-const AX=document.getElementById('axis'),RG=document.getElementById('ring');
-let rims='';for(let i=0;i<9;i++){const y=(i-4)*58;rims+=`<div class="rim" style="top:${y-150}px;transform:rotateX(74deg) scale(${1-Math.abs(i-4)*.07})"><i style="animation-duration:${10+i*2}s;animation-direction:${i%2?'reverse':'normal'}"></i></div>`}
-AX.insertAdjacentHTML('afterbegin',rims);
+const AX=document.getElementById('axis'),st=document.getElementById('stage'),pin=document.getElementById('pin');
+const mob=()=>innerWidth<800;
 const ORB=[CARS[0],CARS[2],CARS[4],CARS[1],CARS[3],CARS[5],CARS[6]];
-RG.innerHTML=ORB.map((c,i)=>card(c,'orb').replace('class="gcard orb"',`class="gcard orb" data-i="${i}"`)).join('');
-let ang=0,vel=.12,drag=false,lx=0;
-const st=document.getElementById('stage');
-st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});
-addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{if(drag){vel=(e.clientX-lx)*.25;lx=e.clientX}});
-st.addEventListener('wheel',e=>{vel+=e.deltaY*.01},{passive:true});
-function R(){return Math.min(innerWidth*.34,420)}
-(function loop(){ang+=vel;vel+= (.12-vel)*.04;const n=ORB.length,r=R();
-RG.querySelectorAll('.orb').forEach((el,i)=>{const a=ang+i*360/n,rad=a*Math.PI/180,z=Math.cos(rad),dep=(z+1)/2;
-el.style.transform=`translateX(${Math.sin(rad)*r}px) translateY(${Math.sin(rad*2+i)*14}px) translateZ(${z*r*.9}px) rotateY(${a*.35}deg)`;
-el.style.opacity=.35+.65*dep;el.style.filter=`blur(${(1-dep)*2.2}px)`;el.style.zIndex=Math.round(dep*100);el.style.pointerEvents=dep>.55?'auto':'none'});
+ORB.forEach((c,i)=>{const d=document.createElement('div');d.className='gc';d.innerHTML=`<img src="${f(c.im[0])}" alt="${c.n}"><div class="tx"><small>${c.t}</small><h4>${c.n}</h4><em>VIEW →</em></div>`;d.onclick=()=>{if(d.classList.contains('fr'))location.hash='car/'+c.id};AX.appendChild(d)});
+const cards=[...AX.querySelectorAll('.gc')];
+let cur=0;
+(function loop(){const n=cards.length,tot=pin.offsetHeight-innerHeight;let p=Math.min(1,Math.max(0,-pin.getBoundingClientRect().top/tot));cur+=(p-cur)*.09;
+const ang=cur*360*(n-1)/n,m=mob(),R=m?innerWidth*.42:Math.min(innerWidth*.30,430),cw=m?innerWidth*.62:Math.min(innerWidth*.27,400),ch=cw*.72;
+st.style.setProperty('--cw',cw+'px');st.style.setProperty('--ch',ch+'px');
+cards.forEach((el,i)=>{const a=i*360/n-ang,rad=a*Math.PI/180,c=Math.cos(rad),fr=Math.max(0,c),y=Math.sin(i*2.1)*(m?30:56);
+el.style.transform=`translateY(${y}px) rotateY(${a}deg) translateZ(${R}px)`;
+el.style.opacity=(.1+.9*Math.pow(fr,1.6)).toFixed(3);el.style.filter=`blur(${((1-fr)*3).toFixed(1)}px)`;
+el.style.zIndex=Math.round(fr*100);const isF=fr>.93;el.classList.toggle('fr',isF);el.style.pointerEvents=fr>.6?'auto':'none';el.firstChild.style.opacity=(.3+.45*fr).toFixed(2)});
 requestAnimationFrame(loop)})();
-const dc=document.getElementById('dust'),dx=dc.getContext('2d');let D=[];
-function rd(){dc.width=st.clientWidth;dc.height=st.clientHeight;D=Array.from({length:110},()=>({x:Math.random()*dc.width,y:Math.random()*dc.height,s:Math.random()*5+1.5,v:Math.random()*.4+.1,c:['#ff7ad9','#7ee8fa','#ffb86b','#a58bff','#6dffb1'][Math.floor(Math.random()*5)]}))}
-rd();addEventListener('resize',rd);
-(function dl(){dx.clearRect(0,0,dc.width,dc.height);D.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y/40)*.3;if(p.y<-5)p.y=dc.height+5;dx.globalAlpha=.7;dx.fillStyle=p.c;dx.fillRect(p.x,p.y,p.s,p.s)});requestAnimationFrame(dl)})();
 function route(){const m=location.hash.match(/^#car\/(.+)/),s=document.getElementById('sale');
 if(!m){s.classList.remove('on');document.body.style.overflow='';return}
 const c=CARS.find(x=>x.id==m[1]);if(!c)return;document.body.style.overflow='hidden';s.scrollTop=0;
@@ -115,7 +110,7 @@ s.innerHTML=`<div class="sp"><div><img id="mi" class="main-img" src="${f(c.im[0]
 <a class="pill mono" style="display:inline-block;text-decoration:none;color:var(--cy)" href="#contact" onclick="setTimeout(()=>{msg.value='I am interested in the ${c.n} (${c.c.replace(/&amp;/g,'&')}).';interest.value='Buy a hypercar'},50)">Inquire about this car</a></div></div>`;s.classList.add('on');s.style.display='block'}
 addEventListener('hashchange',route);route();
 const cv=document.getElementById('stars'),x=cv.getContext('2d');let S=[];
-function rs(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:140},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.2,p:Math.random()*6,c:['#fff','#7ee8fa','#b49cff','#ffd08a'][Math.floor(Math.random()*4)]}))}
+function rs(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:140},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.2,p:Math.random()*6,c:['#fff','#cfe9ff'][Math.floor(Math.random()*2)]}))}
 rs();addEventListener('resize',rs);
 (function a(t){x.clearRect(0,0,cv.width,cv.height);S.forEach(s=>{x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1500+s.p));x.fillStyle=s.c;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(a)})(0);
 </script></body></html>
